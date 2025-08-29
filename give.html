@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pillar Of Zion - Give Online</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f9f9f9;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem; /* more horizontal spacing */
+      background-color: #f0eee7e8;
+      border-bottom: 2px solid #ddd;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo { font-size: 1.5rem; font-weight: bold; color: #4b2e83; }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 1rem;
+    }
+
+    nav li a {
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+
+    nav li a:hover { background-color: #eee; }
+    nav li a.active { background-color: #ffc62ae8; color: white; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background: url('1000_F_75565421_Y8hklrQd8ZU9HWnqBmiFc96dztKkRZ8p.jpg') no-repeat center center;
+      background-size: cover;
+      color: #fff;
+      min-height: 80vh;
+      text-align: center;
+      padding: 6rem 1rem;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.353);
+      z-index: 0;
+    }
+    .hero h1, .hero p, .hero button { position: relative; z-index: 1; }
+    .hero button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #f39c12;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .hero button:hover { background: #e67e22; }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      width: 600px;
+      max-width: 90%;
+      position: relative;
+    }
+    .modal-content h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #009cd4e8;
+    }
+    .close-btn {
+      position: absolute;
+      top: 10px; right: 15px;
+      font-size: 24px;
+      cursor: pointer;
+      color: #333;
+    }
+
+    /* Donation Form */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    label { font-weight: bold; }
+    input, select {
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 100%;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none; margin: 0;
+    }
+    button {
+      background-color: #009cd4e8;
+      color: #fff;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    button:hover { transform: translateY(-2px); opacity: 0.9; }
+
+    /* Footer */
+    .footer {
+      background: #000;
+      color: #fff;
+      padding: 60px 20px 20px;
+    }
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: auto;
+      text-align: left;
+    }
+    .footer p { margin: 6px 0; font-size: 14px; line-height: 1.5; }
+    .footer-newsletter form { display: flex; margin-top: 12px; }
+    .footer-newsletter input { flex: 1; padding: 10px; border: none; border-radius: 20px 0 0 20px; outline: none; font-size: 14px; }
+    .footer-newsletter button { padding: 10px 16px; border: none; border-radius: 0 20px 20px 0; background: #f39c12; color: #fff; font-size: 14px; cursor: pointer; transition: background 0.3s; }
+    .footer-newsletter button:hover { background: #d68910; }
+    .footer-social a { margin: 0 8px; font-size: 18px; color: #fff; transition: 0.3s; }
+    .footer-social a:hover { color: #f39c12; }
+    .footer-bottom { margin-top: 30px; font-size: 13px; border-top: 1px solid #333; padding-top: 15px; text-align: center; }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      nav ul {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background-color: #f0eee7e8;
+        flex-direction: column;
+        width: 200px;
+        display: none;
+        padding: 1rem;
+        border-radius: 8px;
+        gap: 0;
+      }
+      nav ul.show { display: flex; }
+      nav li { margin: 0.5rem 0; }
+      .hamburger { display: block; }
+      .footer-content { grid-template-columns: 1fr; text-align: center; }
+      .footer-newsletter form { flex-direction: column; }
+      .footer-newsletter input, .footer-newsletter button { border-radius: 20px; margin: 5px 0; width: 100%; }
+    }
+
+
+    .mission-impact {
+  padding: 80px 20px;
+  background-color: #f0eee7;
+  text-align: center;
+}
+
+.mission-impact h2 {
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  color: #4b2e83;
+}
+
+.mission-impact p {
+  max-width: 800px;
+  margin: 0 auto 40px auto;
+  font-size: 1.1rem;
+  color: #333;
+  line-height: 1.8;
+}
+
+.impact-cards {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.impact-cards .card {
+  background: #fff;
+  padding: 30px 20px;
+  border-radius: 12px;
+  flex: 1 1 250px;
+  max-width: 300px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.impact-cards .card:hover {
+  transform: translateY(-10px);
+}
+
+.impact-cards .card i {
+  color: #f39c12;
+  margin-bottom: 15px;
+}
+
+.impact-cards .card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+  color: #4b2e83;
+}
+
+.impact-cards .card p {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .impact-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">Pillar Of Zion</div>
+      <nav id="nav">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <h1>Give Online</h1>
+      <p>Support the mission of Pillar Of Zion with your generous donation.</p>
+      <button id="openDonate">Donate Now</button>
+    </section>
+
+    <!-- Donation Modal -->
+    <div id="donationModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" id="closeModal">&times;</span>
+        <h2>Donation Form</h2>
+        <form id="donationForm">
+          <label for="donationAmt">Amount</label>
+          <input type="number" placeholder="Enter Amount" id="donationAmt" min="1" required />
+
+          <label for="purpose">Purpose</label>
+          <select id="purpose" required>
+            <option value="" disabled selected>Select purpose</option>
+            <option value="Tithes">Tithes</option>
+            <option value="Offering">Offering</option>
+            <option value="Mission">Mission</option>
+          </select>
+
+          <input type="email" placeholder="Your Email" id="email" required />
+
+          <label for="paymentMethod">Payment Method</label>
+          <select id="paymentMethod" required>
+            <option value="" disabled selected>Select payment method</option>
+            <option value="paypal">PayPal</option>
+            <option value="card">Card (Visa/Mastercard)</option>
+            <option value="momo">Mobile Money (MoMo)</option>
+          </select>
+
+          <!-- Payment Containers -->
+          <div id="paypal-button-container" style="margin-top: 1rem; display: none;"></div>
+          <button id="cardPayBtn" type="button" style="display: none;">Pay with Card</button>
+          <button id="momoPayBtn" type="button" style="display: none;">Pay with MoMo</button>
+
+          <button type="submit" id="mainSubmit" style="display:none;">Donate</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Mission & Impact Section -->
+<section class="mission-impact">
+  <div class="container">
+    <h2>Our Mission & Impact</h2>
+    <p>
+      Pillar Of Zion Church is dedicated to spreading the love of Christ through community outreach,
+      spiritual growth, and acts of kindness. Every donation helps us support missions, feed the needy,
+      and empower families in our community.
+    </p>
+    <div class="impact-cards">
+      <div class="card">
+        <i class="fas fa-hands-helping fa-3x"></i>
+        <h3>Community Outreach</h3>
+        <p>We organize programs that uplift and support local families in need.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-book fa-3x"></i>
+        <h3>Education & Training</h3>
+        <p>Providing educational resources and skill development for youth and adults.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-seedling fa-3x"></i>
+        <h3>Spiritual Growth</h3>
+        <p>Empowering members to grow spiritually through worship and fellowship.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-info">
+          <p><strong>Pillar Of Zion Church Int.</strong></p>
+          <p>📍 Pillar Of Zion Church</p>
+          <p>📞 +233244011213</p>
+          <p>✉️ info@pzci.org</p>
+        </div>
+        <div class="footer-service">
+          <p><strong>Service Times</strong></p>
+          <p>Mon - Sat | 9:00am - 12:00pm</p>
+          <p>Sunday | 9:00am - 2:00pm</p>
+        </div>
+        <div class="footer-newsletter">
+          <p><strong>Get Tips On Pillar Of Zion Church Int.</strong></p>
+          <form>
+            <input type="email" placeholder="Enter email address">
+            <button type="submit">SUBMIT</button>
+          </form>
+        </div>
+        <div class="footer-social">
+          <p><strong>Connect With Us</strong></p>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Pillar Of Zion Church Int. All Rights Reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- SDKs -->
+  <script src="https://www.paypal.com/sdk/js?client-id=YOUR_PAYPAL_CLIENT_ID&currency=USD"></script>
+  <script src="https://js.stripe.com/v3/"></script>
+  <script src="https://checkout.flutterwave.com/v3.js"></script>
+
+  <script>
+    // Hamburger toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    hamburger.addEventListener('click', () => { navLinks.classList.toggle('show'); });
+
+    // Modal toggle
+    const modal = document.getElementById("donationModal");
+    const openBtn = document.getElementById("openDonate");
+    const closeBtn = document.getElementById("closeModal");
+    openBtn.onclick = () => modal.style.display = "flex";
+    closeBtn.onclick = () => modal.style.display = "none";
+    window.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
+
+    const donationInput = document.getElementById('donationAmt');
+    const paymentSelect = document.getElementById('paymentMethod');
+    const paypalBtnContainer = document.getElementById('paypal-button-container');
+    const cardBtn = document.getElementById('cardPayBtn');
+    const momoBtn = document.getElementById('momoPayBtn');
+    const emailInput = document.getElementById('email');
+
+    // Toggle payment UI
+    paymentSelect.addEventListener('change', () => {
+      paypalBtnContainer.style.display = paymentSelect.value === 'paypal' ? 'block' : 'none';
+      cardBtn.style.display = paymentSelect.value === 'card' ? 'block' : 'none';
+      momoBtn.style.display = paymentSelect.value === 'momo' ? 'block' : 'none';
+    });
+
+    // PayPal
+    paypal.Buttons({
+      createOrder: function(data, actions) {
+        const amount = donationInput.value;
+        if (!amount || amount < 1) { alert("Enter a valid amount first"); return; }
+        return actions.order.create({ purchase_units: [{ amount: { value: amount } }] });
+      },
+      onApprove: function(data, actions) {
+        return actions.order.capture().then(function(details) {
+          alert('Donation completed by ' + details.payer.name.given_name);
+        });
+      }
+    }).render('#paypal-button-container');
+
+    // Stripe (Card)
+    const stripe = Stripe('YOUR_STRIPE_PUBLISHABLE_KEY');
+    cardBtn.addEventListener('click', async () => {
+      const amount = parseFloat(donationInput.value);
+      if (!amount || amount < 1) return alert("Enter a valid amount");
+      const res = await fetch('/create-checkout-session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount: amount * 100 })
+      });
+      const session = await res.json();
+      const result = await stripe.redirectToCheckout({ sessionId: session.id });
+      if (result.error) alert(result.error.message);
+    });
+
+    // Flutterwave (MoMo)
+    momoBtn.addEventListener('click', () => {
+      const amount = parseFloat(donationInput.value);
+      const email = emailInput.value;
+      if (!amount || !email) return alert('Please complete the form.');
+      FlutterwaveCheckout({
+        public_key: "YOUR_FLUTTERWAVE_PUBLIC_KEY",
+        tx_ref: "donate-" + Date.now(),
+        amount: amount,
+        currency: "USD",
+        payment_options: "mobilemoneyghana, mobilemoneyuganda, mobilemoneyrwanda, card",
+        customer: { email: email, name: "Zion_Accra_Kasoa_Branch" },
+        callback: function (data) {
+          alert('Payment successful! Reference: ' + data.tx_ref);
+        },
+        onclose: function() { console.log('Flutterwave popup closed'); },
+        customizations: { title: "Pillar Of Zion", description: "Church Donation", logo: "https://yourchurch.org/logo.png" }
+      });
+    });
+
+    // Disable default submit
+    document.getElementById('donationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Please choose a payment method to continue.');
+    });
+  </script>
+</body>
+</html>

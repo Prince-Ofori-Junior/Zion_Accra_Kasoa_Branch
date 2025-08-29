@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pillar of Zion</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+body { 
+  font-family: 'Segoe UI', sans-serif; 
+  background-color: #f4f4f4; 
+  color: #333; 
+}
+
+header {
+  background-color: #ffffffe8;
+  color: #000;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #009cd4e8;
+}
+
+.logo img {
+  margin-right: 10px;
+  height: 60px;
+  width: auto;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+}
+
+nav ul li a {
+  color: #000;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+nav ul li a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  font-size: 2.5rem;
+  cursor: pointer;
+}
+
+/* Mobile (<=600px) */
+@media (max-width: 600px) {
+  header {
+    flex-direction: row;          
+    justify-content: space-between; 
+    align-items: center;
+    width: 100%;
+  }
+
+  nav {
+    width: 100%;          
+    max-height: 0;        
+    overflow: hidden;
+    background-color: #ffffffe8; 
+    transition: max-height 0.4s ease;
+  }
+  nav.active {
+    max-height: 400px; 
+  }
+
+  nav ul {
+    flex-direction: column;
+    padding: 10px 0;
+    margin: 0;
+    width: 100%;
+  }
+
+  nav ul li {
+    width: 100%;
+  }
+
+  nav ul li a {
+    display: block;
+    text-align: center;     
+    padding: 1rem;          
+    width: 100%;            
+    border-bottom: 1px solid rgba(0,0,0,0.1); 
+  }
+
+  .hamburger {
+    display: block; 
+  }
+}
+
+/* Hero Parallax */
+#heroSection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  min-height: 80vh;
+  position: relative;
+  overflow: hidden;
+  height: 60vh;
+}
+
+.hero-bg {
+  background: url('1000_F_75565421_Y8hklrQd8ZU9HWnqBmiFc96dztKkRZ8p.jpg') no-repeat center center;
+  background-size: cover;
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  background-attachment: fixed;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 2rem;
+  max-width: 800px;
+}
+
+.hero-content h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: #ffc62ae8;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.6);
+}
+
+.hero-content button {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 10px;
+  background: #009cd4e8;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero-content button:hover {
+  background: #007bb3;
+}
+
+/* Modal Styles */
+.modal { 
+  display: none; 
+  position: fixed; 
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  height: 100%; 
+  background-color: rgba(0,0,0,0.5); 
+  justify-content: center; 
+  align-items: flex-start;   
+  overflow-y: auto;          
+  z-index: 1000; 
+  padding: 1rem;             
+}
+
+.modal-content { 
+  background: white; 
+  padding: 2rem; 
+  border-radius: 8px; 
+  max-width: 600px; 
+  width: 100%; 
+  margin: 2rem auto;         
+  position: relative; 
+}
+
+.modal-content h2 { 
+  margin-bottom: 1rem; 
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.close-btn { 
+  position: absolute; 
+  top: 10px; 
+  right: 15px; 
+  font-size: 1.5rem; 
+  cursor: pointer; 
+}
+
+form input, 
+form textarea, 
+form label { 
+  display: block; 
+  width: 100%; 
+  padding: 0.75rem; 
+  margin-bottom: 1rem; 
+  font-size: 1rem;
+}
+
+form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+form button { 
+  padding: 0.75rem 1rem; 
+  background-color: #009cd4e8; 
+  color: white; 
+  border: none; 
+  border-radius: 5px; 
+  cursor: pointer; 
+  width: 100%;
+  font-size: 1rem;
+}
+
+form button:hover { 
+  background-color: #009cd4e8; 
+}
+
+#message, 
+#sermonMsg { 
+  margin-top: 1rem; 
+  font-weight: bold; 
+  text-align: center;
+}
+
+.preview img,
+.preview video {
+  max-width: 100%;   
+  max-height: 250px; 
+  display: block;
+  margin: 10px auto; 
+  border-radius: 6px;
+  object-fit: contain; 
+}
+
+.footer {
+  background: #000;
+  color: #fff;
+  padding: 60px 20px 20px;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* auto responsive */
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+  text-align: left;
+}
+
+.footer-content > div {
+  flex: 1;
+}
+
+.footer p {
+  margin: 6px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.footer-newsletter form {
+  display: flex;
+  margin-top: 12px;
+}
+
+.footer-newsletter input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 20px 0 0 20px;
+  outline: none;
+  font-size: 14px;
+}
+
+.footer-newsletter button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 0 20px 20px 0;
+  background: #f39c12;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.footer-newsletter button:hover {
+  background: #d68910;
+}
+
+.footer-social a {
+  margin: 0 8px;
+  font-size: 18px;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.footer-social a:hover {
+  color: #f39c12;
+}
+
+.footer-bottom {
+  margin-top: 30px;
+  font-size: 13px;
+  border-top: 1px solid #333;
+  padding-top: 15px;
+  text-align: center;
+}
+
+/* ✅ Responsive tweaks */
+@media (max-width: 768px) {
+  .footer-content {
+    grid-template-columns: 1fr;   /* stack columns */
+    text-align: center;
+  }
+  .footer-newsletter form {
+    flex-direction: column;
+  }
+  .footer-newsletter input,
+  .footer-newsletter button {
+    border-radius: 20px;
+    margin: 5px 0;
+    width: 100%;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="images.jpeg" alt="Pillar of Zion Logo">
+    <span>Pillar of Zion Church</span>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+  <nav id="navMenu">
+    <ul>
+      <li><a href="#" onclick="openModal('eventModal')">Add Events</a></li>
+      <li><a href="#" onclick="openModal('sermonModal')">Add Sermons</a></li>
+      <li><a href="#" onclick="showSection('prayerSection')">View Prayer Wall</a></li>
+      <li><a href="#" onclick="showSection('donationSection')">Check Donations</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Hero Section -->
+<section id="heroSection">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <h1>Welcome to Pillar of Zion Church</h1>
+    <p>Manage events, sermons, donations, and prayer requests easily.</p>
+    <button onclick="openModal('eventModal')">Add New Event</button>
+  </div>
+</section>
+
+<!-- Event Modal -->
+<div id="eventModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal('eventModal')">&times;</span>
+    <h2>Create Event</h2>
+    <form id="eventForm">
+      <label>Event Title</label>
+      <input type="text" name="title" required>
+      <label>Date</label>
+      <input type="date" name="date" required>
+      <label>Description</label>
+      <textarea name="description" rows="4" required></textarea>
+      <label>Upload Image or Video</label>
+      <input type="file" id="media" name="media" accept="image/*,video/*" required>
+      <div class="preview" id="preview"></div>
+      <button type="submit">Create Event</button>
+    </form>
+  </div>
+</div>
+
+<!-- Sermon Modal -->
+<div id="sermonModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal('sermonModal')">&times;</span>
+    <h2>Add Sermon</h2>
+    <form id="sermonForm" enctype="multipart/form-data">
+      <input type="text" name="title" placeholder="Sermon Title" required>
+      <textarea name="description" placeholder="Sermon Description" required></textarea>
+      <input type="text" name="pastor" placeholder="Pastor Name" required>
+      <input type="date" name="date" required>
+      <label>Upload Sermon File (MP4 or MP3 only):</label>
+      <input type="file" name="media" id="mediaFile" accept="video/mp4,audio/mpeg" required>
+      <button type="submit">Submit Sermon</button>
+      <div id="sermonMsg"></div>
+    </form>
+  </div>
+</div>
+
+ <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-info">
+          <p><strong>Pillar Of Zion Church Int.</strong></p>
+          <p>📍 Pillar Of Zion Church</p>
+          <p>📞 +233244011213</p>
+          <p>✉️ info@pzci.org</p>
+        </div>
+        <div class="footer-service">
+          <p><strong>Service Times</strong></p>
+          <p>Mon - Sat | 9:00am - 12:00pm</p>
+          <p>Sunday | 9:00am - 2:00pm</p>
+        </div>
+        <div class="footer-newsletter">
+          <p><strong>Get Tips On Pillar Of Zion Church Int.</strong></p>
+          <form>
+            <input type="email" placeholder="Enter email address">
+            <button type="submit">SUBMIT</button>
+          </form>
+        </div>
+        <div class="footer-social">
+          <p><strong>Connect With Us</strong></p>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Pillar Of Zion Church Int. All Rights Reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+<script src="https://kit.fontawesome.com/yourkitid.js" crossorigin="anonymous"></script>
+
+
+<script>
+function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+function toggleMenu() { document.getElementById('navMenu').classList.toggle('active'); }
+function showSection(id) { 
+  document.querySelectorAll('section').forEach(s => s.style.display = 'none'); 
+  document.getElementById(id).style.display = 'block'; 
+}
+
+// Event Form Preview
+const mediaInput = document.getElementById('media');
+const preview = document.getElementById('preview');
+mediaInput.addEventListener('change', () => {
+  preview.innerHTML = '';
+  const file = mediaInput.files[0];
+  if(file){
+    const url = URL.createObjectURL(file);
+    if(file.type.startsWith('image/')){
+      const img = document.createElement('img');
+      img.src = url;
+      preview.appendChild(img);
+    } else if(file.type.startsWith('video/')){
+      const video = document.createElement('video');
+      video.src = url; video.controls = true;
+      preview.appendChild(video);
+    }
+  }
+});
+
+// Event submit
+document.getElementById('eventForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const formData = new FormData(e.target);
+  try {
+    const res = await fetch('http://localhost:5000/api/events', { method: 'POST', body: formData });
+    const data = await res.json();
+    if(res.ok){ alert('✅ Event created successfully!'); e.target.reset(); preview.innerHTML=''; closeModal('eventModal'); }
+    else alert('❌ Error: '+data.message);
+  } catch(err){ alert('❌ Failed to connect to server.'); }
+});
+
+// Sermon submit
+document.getElementById('sermonForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const formData = new FormData(this);
+  const file = document.getElementById('mediaFile').files[0];
+  if(!file){ document.getElementById('sermonMsg').textContent = "Please upload a sermon file."; return; }
+  const allowed = ['video/mp4','audio/mpeg'];
+  if(!allowed.includes(file.type)){ document.getElementById('sermonMsg').textContent="Invalid file type."; return; }
+  try {
+    const res = await fetch('http://localhost:5000/api/sermons', { method:'POST', body:formData });
+    const result = await res.json();
+    document.getElementById('sermonMsg').textContent = res.ok?"Sermon uploaded successfully!":(result.error||"Error uploading sermon.");
+    this.reset();
+    closeModal('sermonModal');
+  } catch(err){ document.getElementById('sermonMsg').textContent="Server error during upload."; }
+});
+
+document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const email = this.querySelector('input[type="email"]').value;
+  if(email) {
+    alert(`Thank you for subscribing with ${email}!`);
+    this.reset();
+  }
+});
+
+</script>
+</body>
+</html>
